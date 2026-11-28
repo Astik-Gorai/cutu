@@ -1,0 +1,447 @@
+<main class="birthday-page">
+
+  <!-- Background music -->
+  <audio
+    #birthdayMusic
+    loop
+    (ended)="onMusicEnded()"
+  >
+    <source
+      src="music/romantic.mp3"
+      type="audio/mpeg"
+    />
+  </audio>
+
+  <!-- Floating music control -->
+  <button
+    class="music-button"
+    type="button"
+    (click)="toggleMusic()"
+    [attr.aria-label]="musicPlaying ? 'Pause music' : 'Play music'"
+  >
+    <span>{{ musicPlaying ? '♫' : '♪' }}</span>
+    {{ musicPlaying ? 'Music playing' : 'Play our music' }}
+  </button>
+
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="hero-bouquet" aria-hidden="true">
+  💐
+</div>
+    <div class="hero-decoration decoration-one">♡</div>
+    <div class="hero-decoration decoration-two">✦</div>
+    <div class="hero-decoration decoration-three">✧</div>
+
+    <div class="hero-content">
+
+      <p class="eyebrow">
+        A LITTLE BIRTHDAY SURPRISE
+      </p>
+
+      <div class="hero-heart">♡</div>
+
+      <p class="hero-intro">
+        To my favourite person,
+      </p>
+
+      <h1>
+        Happy Birthday,
+        <span>Cutu!</span>
+      </h1>
+
+      <p class="hero-description">
+        To the girl who makes my ordinary days feel magical,
+        my favourite smile, and my sweetest little adventure.
+      </p>
+
+      <div class="hero-tags">
+        <span>My Cutu ♡</span>
+        <span>My Sonu 🌷</span>
+        <span>My favourite person</span>
+      </div>
+
+      <button
+        class="primary-button"
+        type="button"
+        (click)="scrollToMemories()"
+      >
+        Open your little scrapbook
+        <span>↓</span>
+      </button>
+
+      <p class="hero-note">
+        Made with all my love, just for you.
+      </p>
+
+    </div>
+
+    <div class="hero-photo">
+
+      <div class="photo-frame">
+        <img
+          src="images/photo-2.jpg"
+          alt="A favourite memory of us together"
+        />
+
+        <span class="photo-sticker">♡</span>
+      </div>
+
+      <div class="photo-caption">
+        <span>My favourite smile</span>
+        <span>♡</span>
+      </div>
+
+    </div>
+
+    <div class="scroll-hint">
+      A little walk down memory lane
+      <span>↓</span>
+    </div>
+
+  </section>
+
+  <!-- Personal birthday note -->
+  <section class="intro-section">
+
+    <div class="section-heading">
+      <span class="section-label">A LITTLE NOTE</span>
+
+      <h2>
+        For the girl who makes
+        <span>everything feel softer.</span>
+      </h2>
+    </div>
+
+    <article class="intro-card">
+
+      <span class="intro-flower">✿</span>
+
+      <p>
+        Happy birthday to the one person who can make me smile
+        without even trying.
+      </p>
+
+      <p>
+        I made this little corner of the internet to keep some
+        of our favourite moments together. Every picture,
+        every date, and every tiny memory means more to me
+        than words can explain.
+      </p>
+
+      <p class="intro-signature">
+        Always your person,
+        <span>with love ♡</span>
+      </p>
+
+    </article>
+
+  </section>
+
+  <!-- Relationship timeline -->
+  <section id="memories" class="memories-section">
+
+    <div class="section-heading">
+      <span class="section-label">OUR LITTLE STORY</span>
+
+      <h2>
+        Little moments,
+        <span>big feelings.</span>
+      </h2>
+
+      <p>
+        Some dates are just dates.
+        These ones will always mean something to me.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <article
+        class="timeline-item"
+        *ngFor="let memory of memories; let i = index"
+      >
+
+        <div class="timeline-marker">
+          {{ i + 1 }}
+        </div>
+
+        <div class="memory-card">
+
+          <span class="memory-date">
+            {{ memory.date }}
+          </span>
+
+          <h3>
+            {{ memory.title }}
+          </h3>
+
+          <p>
+            {{ memory.description }}
+          </p>
+
+          <img
+            class="memory-photo"
+            [src]="memory.image"
+            [alt]="memory.title"
+            loading="lazy"
+          />
+
+          <span class="memory-heart">♡</span>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="timeline-ending">
+      And this is only the beginning...
+      <span>♡</span>
+    </p>
+
+  </section>
+
+  <!-- Photo scrapbook -->
+  <section class="gallery-section">
+
+    <div class="section-heading">
+      <span class="section-label">OUR LITTLE SCRAPBOOK</span>
+
+      <h2>
+        A few of my
+        <span>favourite memories.</span>
+      </h2>
+
+      <p>
+        Five little windows into some of my happiest days.
+      </p>
+    </div>
+
+    <div class="photo-grid">
+
+      <article
+        class="scrapbook-photo"
+        *ngFor="let photo of photos; let i = index"
+        [class.photo-featured]="i === 2"
+      >
+
+        <div class="gallery-image">
+
+          <img
+            [src]="photo.image"
+            [alt]="photo.caption"
+            loading="lazy"
+          />
+
+          <span class="gallery-heart">♡</span>
+
+        </div>
+
+        <p class="gallery-caption">
+          {{ photo.caption }}
+        </p>
+
+      </article>
+
+    </div>
+
+    <p class="gallery-footer">
+      Every picture has a little piece of my heart. ♡
+    </p>
+
+  </section>
+
+  <!-- Interactive birthday letter -->
+  <section class="letter-section">
+
+    <div class="section-heading">
+      <span class="section-label">A LETTER FOR YOU</span>
+
+      <h2>
+        Some things are
+        <span>better written from the heart.</span>
+      </h2>
+    </div>
+
+    <article class="letter-card">
+
+      <div class="letter-header">
+        <span>To my Cutu</span>
+        <span>♡</span>
+      </div>
+
+      <div class="letter-content">
+
+        <ng-container *ngIf="!letterOpened">
+
+          <div class="letter-decoration">✿</div>
+
+          <p class="letter-preview">
+            There's something I have been wanting to tell you...
+          </p>
+
+          <button
+            class="primary-button letter-button"
+            type="button"
+            (click)="openLetter()"
+          >
+            Open your birthday letter 💌
+          </button>
+
+        </ng-container>
+
+        <div
+          *ngIf="letterOpened"
+          class="letter-message"
+        >
+
+          <p class="letter-greeting">
+            My dearest Cutu,
+          </p>
+
+          <p>
+            Happy birthday, my love.
+          </p>
+
+          <p>
+            Today is all about you, and I wish I could put into
+            words how special you are to me. You have brought
+            so much happiness, warmth, and love into my life.
+          </p>
+
+          <p>
+            From our first meetup on 18th March to our first
+            room date on 13th May, every little moment with
+            you has become something I want to remember forever.
+          </p>
+
+          <p>
+            Our first Durga Pujo together will always have a
+            special place in my heart. I love the memories we
+            have made, and I look forward to all the little
+            adventures still waiting for us.
+          </p>
+
+          <p>
+            I hope this new year of your life brings you all
+            the happiness you deserve. I hope you always feel
+            loved, appreciated, and celebrated.
+          </p>
+
+          <p>
+            And whenever you need a little reminder of how
+            much you mean to me, come back to this little
+            scrapbook.
+          </p>
+
+          <p class="letter-closing">
+            Happy birthday, my Sonu.
+            <br />
+            I love you, always.
+          </p>
+
+          <p class="letter-signature">
+            Yours, with all my heart ♡
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="letter-footer">
+        <span>Made with love</span>
+        <span>♡</span>
+      </div>
+
+    </article>
+
+  </section>
+
+  <!-- Ice-cream surprise -->
+  <section class="icecream-section">
+
+    <div class="icecream-card">
+
+      <span class="section-label">
+        A LITTLE BIRTHDAY TREAT
+      </span>
+
+      <h2>
+        One sweet surprise
+        <span>for my sweetest girl.</span>
+      </h2>
+
+      <p>
+        Because birthdays are even better with ice cream.
+      </p>
+
+      <div class="icecream-illustration">
+        🍦
+      </div>
+
+      <button
+        class="primary-button"
+        type="button"
+        (click)="revealIceCream()"
+      >
+        {{ iceCreamRevealed
+          ? 'One more hug, please!'
+          : 'Open your sweet surprise 🍨' }}
+      </button>
+
+      <div
+        *ngIf="iceCreamRevealed"
+        class="icecream-message"
+      >
+
+        <h3>Surprise, my Cutu! 💜</h3>
+
+        <p>
+          Your birthday treat is an ice-cream date with me.
+          You pick the flavour, and I'll bring all the love.
+        </p>
+
+        <span>
+          One ice-cream date, coming right up! ♡
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Final birthday wish -->
+  <footer class="birthday-footer">
+
+    <div class="footer-heart">♡</div>
+
+    <p class="footer-label">
+      ONE LAST LITTLE WISH
+    </p>
+
+    <h2>
+      Happy Birthday,
+      <span>Sridatri Ghosh.</span>
+    </h2>
+
+    <p>
+      To my Cutu, my Sonu, and my favourite person.
+    </p>
+
+    <p class="footer-note">
+      Here's to many more memories, many more smiles,
+      and many more birthdays together.
+    </p>
+
+    <div class="footer-stars">
+      ✦　♡　✧　♡　✦
+    </div>
+
+    <span class="footer-signature">
+      Made with love, just for you.
+    </span>
+
+  </footer>
+
+</main>

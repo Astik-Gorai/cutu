@@ -111,6 +111,9 @@ button:focus-visible {
 /* Birthday hero */
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: min(850px, 100svh);
   display: flex;
   align-items: center;
@@ -129,6 +132,40 @@ button:focus-visible {
       transparent 50%
     ),
     #f8f4ff;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  z-index: 0;
+  width: min(82vw, 980px);
+  aspect-ratio: 1;
+  border-radius: 45% 55% 61% 39% / 48% 42% 58% 52%;
+  content: '';
+  pointer-events: none;
+  filter: blur(18px);
+}
+
+.hero::before {
+  top: -62%;
+  left: -28%;
+  background: radial-gradient(
+    circle at 45% 55%,
+    rgba(211, 190, 244, 0.56),
+    rgba(211, 190, 244, 0) 68%
+  );
+  animation: hero-wave 19s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  right: -34%;
+  bottom: -76%;
+  background: radial-gradient(
+    circle at 45% 45%,
+    rgba(246, 202, 227, 0.6),
+    rgba(246, 202, 227, 0) 68%
+  );
+  animation: hero-wave 23s ease-in-out infinite alternate-reverse;
 }
 
 .hero-content {
@@ -227,10 +264,23 @@ button:focus-visible {
 }
 
 .photo-frame img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.photo-frame img.active {
+  opacity: 1;
+}
+
+.photo-frame img:first-child {
+  object-fit: contain;
+  background: #f8f4ff;
 }
 
 .photo-sticker {
@@ -670,6 +720,82 @@ button:focus-visible {
   font-style: italic;
 }
 
+/* Surprise popups */
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(55, 42, 69, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+.surprise-modal {
+  position: relative;
+  width: min(100%, 760px);
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  padding: 34px;
+  border: 1px solid #e8d9f3;
+  border-radius: 24px;
+  background: #fffaff;
+  box-shadow: 0 25px 80px rgba(49, 35, 65, 0.25);
+  animation: appear 0.35s ease both;
+}
+
+.surprise-modal h2 {
+  margin: 0 42px 24px;
+  color: #8068a7;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 500;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #e8d9f3;
+  border-radius: 50%;
+  background: #fff;
+  color: #8068a7;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #f8f1ff;
+}
+
+.letter-modal .letter-content {
+  padding: 26px clamp(20px, 5vw, 42px);
+}
+
+.icecream-modal {
+  width: min(100%, 540px);
+  text-align: center;
+}
+
+.icecream-modal .icecream-illustration {
+  margin: 4px 0 18px;
+}
+
+.icecream-modal h2 {
+  margin-bottom: 20px;
+}
+
+.icecream-modal .icecream-message {
+  margin: 0 auto;
+}
+
 /* Ice-cream surprise */
 
 .icecream-card {
@@ -823,6 +949,32 @@ button:focus-visible {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes hero-wave {
+  0% {
+    border-radius: 45% 55% 61% 39% / 48% 42% 58% 52%;
+    transform: translate3d(-3%, 1%, 0) rotate(-8deg) scale(1);
+  }
+
+  50% {
+    border-radius: 59% 41% 43% 57% / 39% 58% 42% 61%;
+    transform: translate3d(4%, -2%, 0) rotate(8deg) scale(1.08);
+  }
+
+  100% {
+    border-radius: 40% 60% 55% 45% / 57% 45% 55% 43%;
+    transform: translate3d(1%, 4%, 0) rotate(-3deg) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
+  .photo-frame img {
+    animation: none;
+    transition: none;
   }
 }
 

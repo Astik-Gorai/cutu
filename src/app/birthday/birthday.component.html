@@ -3,6 +3,7 @@
   <!-- Background music -->
   <audio
     #birthdayMusic
+    autoplay
     loop
     (ended)="onMusicEnded()"
   >
@@ -79,15 +80,18 @@
 
       <div class="photo-frame">
         <img
-          src="images/photo-2.jpg"
-          alt="A favourite memory of us together"
+          *ngFor="let photo of heroPhotos; let i = index"
+          [src]="photo.image"
+          [alt]="photo.caption"
+          [class.active]="i === activeHeroPhoto"
+          [attr.aria-hidden]="i === activeHeroPhoto ? null : 'true'"
         />
 
         <span class="photo-sticker">♡</span>
       </div>
 
       <div class="photo-caption">
-        <span>My favourite smile</span>
+        <span>{{ heroPhotos[activeHeroPhoto].caption }}</span>
         <span>♡</span>
       </div>
 
@@ -272,79 +276,19 @@
 
       <div class="letter-content">
 
-        <ng-container *ngIf="!letterOpened">
+        <div class="letter-decoration">✿</div>
 
-          <div class="letter-decoration">✿</div>
+        <p class="letter-preview">
+          There's something I have been wanting to tell you...
+        </p>
 
-          <p class="letter-preview">
-            There's something I have been wanting to tell you...
-          </p>
-
-          <button
-            class="primary-button letter-button"
-            type="button"
-            (click)="openLetter()"
-          >
-            Open your birthday letter 💌
-          </button>
-
-        </ng-container>
-
-        <div
-          *ngIf="letterOpened"
-          class="letter-message"
+        <button
+          class="primary-button letter-button"
+          type="button"
+          (click)="openLetter()"
         >
-
-          <p class="letter-greeting">
-            My dearest Cutu,
-          </p>
-
-          <p>
-            Happy birthday, my love.
-          </p>
-
-          <p>
-            Today is all about you, and I wish I could put into
-            words how special you are to me. You have brought
-            so much happiness, warmth, and love into my life.
-          </p>
-
-          <p>
-            From our first meetup on 18th March to our first
-            room date on 13th May, every little moment with
-            you has become something I want to remember forever.
-          </p>
-
-          <p>
-            Our first Durga Pujo together will always have a
-            special place in my heart. I love the memories we
-            have made, and I look forward to all the little
-            adventures still waiting for us.
-          </p>
-
-          <p>
-            I hope this new year of your life brings you all
-            the happiness you deserve. I hope you always feel
-            loved, appreciated, and celebrated.
-          </p>
-
-          <p>
-            And whenever you need a little reminder of how
-            much you mean to me, come back to this little
-            scrapbook.
-          </p>
-
-          <p class="letter-closing">
-            Happy birthday, my Sonu.
-            <br />
-            I love you, always.
-          </p>
-
-          <p class="letter-signature">
-            Yours, with all my heart ♡
-          </p>
-
-        </div>
+          Open your birthday letter 💌
+        </button>
 
       </div>
 
@@ -384,28 +328,8 @@
         type="button"
         (click)="revealIceCream()"
       >
-        {{ iceCreamRevealed
-          ? 'One more hug, please!'
-          : 'Open your sweet surprise 🍨' }}
+        Open your sweet surprise 🍨
       </button>
-
-      <div
-        *ngIf="iceCreamRevealed"
-        class="icecream-message"
-      >
-
-        <h3>Surprise, my Cutu! 💜</h3>
-
-        <p>
-          Your birthday treat is an ice-cream date with me.
-          You pick the flavour, and I'll bring all the love.
-        </p>
-
-        <span>
-          One ice-cream date, coming right up! ♡
-        </span>
-
-      </div>
 
     </div>
 
@@ -443,5 +367,98 @@
     </span>
 
   </footer>
+
+  <div
+    *ngIf="letterOpened"
+    class="modal-backdrop"
+  >
+    <section
+      class="surprise-modal letter-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="birthday-letter-title"
+    >
+      <button
+        class="modal-close"
+        type="button"
+        aria-label="Close birthday letter"
+        (click)="closePopups()"
+      >
+        ×
+      </button>
+
+      <h2 id="birthday-letter-title">A letter for you ♡</h2>
+
+      <div class="letter-content">
+        <div class="letter-message">
+          <p class="letter-greeting">My dearest Cutu,</p>
+          <p>Happy birthday, my love.</p>
+          <p>
+            Today is all about you, and I wish I could put into
+            words how special you are to me. You have brought
+            so much happiness, warmth, and love into my life.
+          </p>
+          <p>
+            From our first meetup on 18th March to our first
+            very very special date on 13th May, every little moment with
+            you has become something I want to remember forever.
+          </p>
+          <p>
+            Our first Durga Pujo together will always have a
+            special place in my heart. I love the memories we
+            have made, and I look forward to all the little
+            adventures still waiting for us.
+          </p>
+          <p>
+            I hope this new year of your life brings you all
+            the happiness you deserve. I hope you always feel
+            loved, appreciated, and celebrated.
+          </p>
+          <p>
+            And whenever you need a little reminder of how
+            much you mean to me, come back to this little
+            scrapbook.
+          </p>
+          <p class="letter-closing">
+            Happy birthday, my Sonu.<br />
+            I love you, always.
+          </p>
+          <p class="letter-signature">Yours, with all my heart ♡</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div
+    *ngIf="iceCreamRevealed"
+    class="modal-backdrop"
+  >
+    <section
+      class="surprise-modal icecream-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sweet-surprise-title"
+    >
+      <button
+        class="modal-close"
+        type="button"
+        aria-label="Close sweet surprise"
+        (click)="closePopups()"
+      >
+        ×
+      </button>
+
+      <div class="icecream-illustration">🍦</div>
+      <h2 id="sweet-surprise-title">Surprise, my Cutu! 💜</h2>
+      <div class="icecream-message">
+        <p>
+          Your birthday treat is an ice-cream date with me and
+          the Ferrero Rocher chocolates you've been wishing for.
+          You pick the flavour, and I'll bring all the love.
+        </p>
+        <span>One ice-cream date and your favourite chocolates, coming right up! ♡</span>
+      </div>
+    </section>
+  </div>
 
 </main>

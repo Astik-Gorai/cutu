@@ -1,6 +1,8 @@
 import {
+  AfterViewInit,
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   ViewChild
 } from '@angular/core';
@@ -21,7 +23,7 @@ interface Memory {
   templateUrl: './birthday.component.html',
   styleUrls: ['./birthday.component.css']
 })
-export class Birthday implements OnDestroy {
+export class Birthday implements AfterViewInit, OnDestroy {
 
   @ViewChild('birthdayMusic')
   birthdayMusic?: ElementRef<HTMLAudioElement>;
@@ -29,8 +31,24 @@ export class Birthday implements OnDestroy {
   letterOpened = false;
   musicPlaying = false;
   iceCreamRevealed = false;
+  activeHeroPhoto = 0;
 
-  private audioElement?: HTMLAudioElement;
+  private heroPhotoInterval?: ReturnType<typeof setInterval>;
+
+  heroPhotos = [
+    {
+      image: 'images/extra-pic2.jpeg',
+      caption: 'My favourite smile'
+    },
+    {
+      image: 'images/photo-2.jpg',
+      caption: 'A favourite memory of us together'
+    },
+    {
+      image: 'images/extra-pic3.jpeg',
+      caption: 'Another little memory together'
+    }
+  ];
 
   memories: Memory[] = [
     {
@@ -79,6 +97,25 @@ export class Birthday implements OnDestroy {
     }
   ];
 
+  ngAfterViewInit(): void {
+    const audio = this.birthdayMusic?.nativeElement;
+
+    if (audio) {
+      audio.play()
+        .then(() => {
+          this.musicPlaying = true;
+        })
+        .catch(() => {
+          this.musicPlaying = false;
+        });
+    }
+
+    this.heroPhotoInterval = setInterval(() => {
+      this.activeHeroPhoto =
+        (this.activeHeroPhoto + 1) % this.heroPhotos.length;
+    }, 5000);
+  }
+
   toggleMusic(): void {
     const audio = this.birthdayMusic?.nativeElement;
 
@@ -113,6 +150,16 @@ export class Birthday implements OnDestroy {
     this.iceCreamRevealed = true;
   }
 
+  closePopups(): void {
+    this.letterOpened = false;
+    this.iceCreamRevealed = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKeydown(): void {
+    this.closePopups();
+  }
+
   scrollToMemories(): void {
     document.getElementById('memories')?.scrollIntoView({
       behavior: 'smooth',
@@ -121,6 +168,10 @@ export class Birthday implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.heroPhotoInterval) {
+      clearInterval(this.heroPhotoInterval);
+    }
+
     const audio = this.birthdayMusic?.nativeElement;
 
     if (audio) {
